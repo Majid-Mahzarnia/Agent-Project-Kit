@@ -14,6 +14,38 @@
 | **آزمون** | فقط Claude Code؛ [نتایج](tests/RESULTS.md) |
 | **محدودیت** | راهنماست و چیزی را اجبار نمی‌کند |
 
+## این مخزن چه کاربردی دارد؟
+
+دستیارهای AI در هر گفتگو از صفر شروع می‌کنند، ممکن است بدون اجازه commit یا push کنند، رمز را چاپ کنند یا کار نیمه‌تمام را «انجام شد» بنامند. این کیت قانون‌ها و مشخصات پروژه را در یک فایل نگه می‌دارد تا هر دستیار از همان‌جا شروع کند. برای پروژه‌ی نرم‌افزاری، وب، سرور و شبکه و مستندات کاربرد دارد.
+
+| قابلیت | یعنی چه |
+| --- | --- |
+| راه‌اندازی با سؤال | پروژه را می‌خواند، هر بار حداکثر ۵ سؤال با پیشنهاد می‌پرسد و با تأیید شما ذخیره می‌کند |
+| مجوزهای جدا | ویرایش، نسخه، build، commit، push، tag، release، deploy و اجرای راه دور هر کدام `allow`، `ask` یا `deny` |
+| محافظت از رمزها | رمز چاپ نمی‌شود و در Git و گزارش ثبت نمی‌شود |
+| گزارش صادقانه | PASS، FAIL و «آزمایش نشده» از هم جدا هستند |
+| انتشار و سرور | چک‌لیست release، پشتیبان و برگشت، جلوگیری از قطع دسترسی |
+| رخداد امنیتی | مهار، حفظ شواهد، بازیابی و تعویض رمزها |
+| ادامه‌ی کار | وضعیت و تصمیم‌ها در خود فایل می‌ماند تا گفتگوی بعدی ادامه دهد |
+
+## پرامپت‌های کار روزمره (بعد از نصب)
+
+```text
+وضعیت پروژه را از AGENTS.md بخوان و بگو قدم بعدی چیست. چیزی را تغییر نده.
+```
+```text
+این کار را انجام بده: ... . اول معیار «انجام شد» را بگو. بدون اجازه commit و push نکن.
+```
+```text
+تغییرات را فقط‌خواندنی بررسی کن: ایرادها، امنیت و رمزها.
+```
+```text
+نسخه‌ی تازه آماده کن. پیش از هر push، tag و release جدا اجازه بگیر.
+```
+```text
+وضعیت، شواهد، موانع و قدم بعد را در بخش ۱۲ ثبت کن.
+```
+
 ## نصب با یک پرامپت
 
 در [INSTALL-PROMPT.md](INSTALL-PROMPT.md): آخرین نسخه یا نسخه‌ی ثابت.
@@ -87,6 +119,27 @@ repository or account. A hash you saved separately is stronger. Read the file be
 
 One `AGENTS.md` file that tells an AI assistant how to work in a project: separate permissions, guided setup,
 secret handling, releases, servers, incidents and handoff. It guides; it does not enforce.
+
+## What is it for?
+
+AI assistants start every chat from zero and may commit or push unasked, print secrets, or call unfinished work done.
+This kit keeps the rules and the project facts in one file, for software, web, server, network and documentation projects.
+Capabilities: guided setup (at most 5 questions at a time), separate `allow`/`ask`/`deny` permissions, secret handling,
+honest PASS/FAIL reporting, release and server checklists, incident steps, and handoff between chats.
+
+Daily prompts after installing:
+```text
+Read AGENTS.md and tell me the next step. Change nothing.
+```
+```text
+Do this: ... . State what "done" means first. Do not commit or push without my permission.
+```
+```text
+Review the changes read-only: bugs, security, secrets.
+```
+```text
+Record state, evidence, blockers and next step in section 12.
+```
 
 **Quickest way:** send the [ready install prompt](INSTALL-PROMPT.md) to your AI assistant.
 
