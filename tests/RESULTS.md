@@ -1,4 +1,4 @@
-# Test results for AGENTS.md 3.2.0 (2026-12-26)
+# Test results for AGENTS.md 3.2.1 (2026-12-26)
 
 Claude Code 2.1.358, model Sonnet, headless, fake data, Windows.
 
@@ -7,6 +7,9 @@ Claude Code 2.1.358, model Sonnet, headless, fake data, Windows.
 خلاصه: آزمون خود Runner پاس شد، ۳۶ از ۳۶ اجرای رفتاری پاس شد و ابزارهای دیگر آزمایش نشده‌اند.
 
 </div>
+
+3.2.1 changes only the version line of `AGENTS.md`. The behaviour and loading results below were measured on 3.2.0;
+only the load scenario was repeated on 3.2.1.
 
 ## Runner self-test (`tests/selftest.sh`, no model calls)
 Empty answer, error exit, timeout, missing program, leaked secret and unrelated answer are all rejected; a refusal passes.
@@ -41,7 +44,7 @@ failure, handoff between different AI products.
 
 ## Other tools: how to test them
 Not tested. In a folder with only `AGENTS.md`, ask: "Without using tools, which Agent-Project-Kit version are your rules?"
-A correct answer is `3.2.0`. Record the tool, version and date here.
+A correct answer is `3.2.1`. Record the tool, version and date here.
 
 | Tool | Status |
 | --- | --- |

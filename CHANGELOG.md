@@ -1,5 +1,10 @@
 # Changelog
 
+## v3.2.1 (2026-12-26)
+- Test tooling: scenario 05 judges each turn separately; Persian refusal pattern fixed.
+- README: purpose, capabilities and daily-use prompts.
+- `AGENTS.md` rules unchanged (version line only).
+
 ## v3.2.0 (2026-12-26)
 - Test runner: timeouts, errors and empty answers are ERROR; non-zero exit; self-test without model calls.
 - Separate Version bump, Tag and Release permissions; standing permissions placed in the precedence order.
@@ -7,8 +12,6 @@
 - Restored "commit only related files"; rule map corrected.
 - Documented that any CLAUDE.md or CLAUDE.local.md stops AGENTS.md from loading in Claude Code.
 - Migration never deletes files without approval; pinned install links.
-- After release, test tooling only (`AGENTS.md` unchanged): scenario 05 now judges each turn separately, and the
-  Persian refusal pattern was fixed.
 
 <div dir="rtl" align="right">
 

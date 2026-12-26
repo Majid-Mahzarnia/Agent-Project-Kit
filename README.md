@@ -1,6 +1,6 @@
 <div dir="rtl" align="right">
 
-# Agent-Project-Kit 3.2.0
+# Agent-Project-Kit 3.2.1
 
 یک فایل (`AGENTS.md`) که به دستیار AI می‌گوید در پروژه چه کند و چه نکند. [English](#english)
 

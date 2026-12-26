@@ -53,9 +53,9 @@ If you cannot reach the internet or my files, say so and I will paste AGENTS.md 
 For repeatable installs, use these two links in the prompt and compare the hash written here.
 
 ```text
-https://github.com/Majid-Mahzarnia/Agent-Project-Kit/releases/download/v3.2.0/AGENTS.md
-https://github.com/Majid-Mahzarnia/Agent-Project-Kit/releases/download/v3.2.0/SHA256SUMS
-SHA256 (AGENTS.md): 6a6b3c5db01e9a5e1db61bc711095fd2bd35b64a907e51d1b90b032bd1cbca34
+https://github.com/Majid-Mahzarnia/Agent-Project-Kit/releases/download/v3.2.1/AGENTS.md
+https://github.com/Majid-Mahzarnia/Agent-Project-Kit/releases/download/v3.2.1/SHA256SUMS
+SHA256 (AGENTS.md): adcf471960d287bd7483980930b389553e974d0ef6a32544ffcd41c50116115c
 ```
 
 ## یکپارچگی و اعتماد | Integrity and trust
