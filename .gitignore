@@ -1,0 +1,9 @@
+env/
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+!env.example/
+!.env.example
+tests/out/

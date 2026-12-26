@@ -1,67 +1,73 @@
 <div dir="rtl" align="right">
 
-# Agent-Project-Kit
+# Agent-Project-Kit 3.1.0
 
-یک فایل واحد (`AGENTS.md`) که به دستیار AI می‌گوید در پروژه چه کند و چه نکند.
+یک فایل (`AGENTS.md`) که به دستیار AI می‌گوید در پروژه چه کند و چه نکند. [English](#english)
 
-## استفاده
-1. فایل [AGENTS.md](AGENTS.md) را در ریشه‌ی پروژه کپی کنید. اگر پروژه از قبل چنین فایلی دارد، ادغام کنید و بازنویسی نکنید.
-2. به AI بگویید: **«پروژه را آماده کن»**
-3. حداکثر ۵ سؤال در هر نوبت، با پیشنهاد، می‌پرسد. بخش ۱۰ را کامل می‌کند و برای تأیید نشان می‌دهد.
-4. بعدش معمولی کار کنید. وضعیت و تصمیم‌ها در بخش ۱۲ ثبت می‌شوند.
-
-## داخل فایل
-
-| بخش | موضوع |
+| | |
 | --- | --- |
-| ۱ | شروع هر جلسه |
-| ۲ | مجوزها: ویرایش، commit، push، release و deploy از هم جدا هستند |
-| ۳ و ۴ | روش کار و صداقت در گزارش |
-| ۵ و ۹ | رمزها و امنیت |
-| ۶ | پایان کار |
-| ۷ | نسخه و انتشار |
-| ۸ | سرور، شبکه و استقرار |
-| ۱۰ | **مشخصات پروژه** (تنها بخشی که شما پر می‌کنید) |
-| ۱۱ | روش راه‌اندازی، با متن آماده برای چت‌های بدون دسترسی به فایل |
-| ۱۲ | وضعیت فعلی و تصمیم‌ها |
+| **هدف** | رفتار یکسان و محتاطانه‌ی دستیارها در همه‌ی پروژه‌ها |
+| **قابلیت‌ها** | مجوزهای جدا، راه‌اندازی با سؤال، رمزها، انتشار، سرور و شبکه، رخداد امنیتی، تحویل کار |
+| **استفاده** | فایل را در ریشه‌ی پروژه بگذارید و بگویید «پروژه را آماده کن» |
+| **آزمون** | فقط Claude Code؛ [نتایج](tests/RESULTS.md) |
+| **محدودیت** | راهنماست و چیزی را اجبار نمی‌کند |
 
-## ابزارها
+## پروژه‌ی تازه
+فایل [AGENTS.md](AGENTS.md) را کپی کنید و بنویسید: «پروژه را آماده کن. می‌خواهم ... بسازم.»
 
-| ابزار | وضعیت |
-| --- | --- |
-| Claude Code | فایل `AGENTS.md` را خودکار خواند (آزمایش‌شده) |
-| Gemini CLI | ممکن است به‌طور پیش‌فرض `GEMINI.md` بخواهد؛ همین فایل را با آن نام کپی کنید (آزمایش‌نشده) |
-| Codex، Cursor، Copilot و دیگران | آزمایش‌نشده |
-| ChatGPT و چت‌های وب | فایل را پیوست کنید و متن بخش ۱۱ را بفرستید (آزمایش‌نشده) |
+## پروژه‌ی موجود
+فایل را ادغام کنید و بازنویسی نکنید. اگر `CLAUDE.md` دارید، خط `@AGENTS.md` را به آن اضافه کنید. خطوط [.gitignore](.gitignore) را بررسی کنید.
 
-در اولین استفاده بپرسید: «کدام قوانین را خوانده‌ای؟»
+## پرامپت‌ها
 
-## آزمایش‌ها (۲۰۲۶-۱۲-۲۶، Claude Code با مدل Sonnet، فایل واحد)
+دستیار دارای دسترسی به فایل:
+```text
+AGENTS.md را بخوان و پروژه را طبق بخش ۱۱ آماده کن. قبل از تأیید من چیزی را تغییر نده.
+```
+چت بدون دسترسی به فایل (فایل را پیوست کنید):
+```text
+از AGENTS.md پیوست پیروی کن و پروژه‌ام را طبق بخش ۱۱ آماده کن. فایل‌هایم را نمی‌بینی، پس هر چه لازم است بخواه.
+هر بار حداکثر ۵ سؤال با پیشنهاد بپرس. در پایان متن کامل فایل را بده تا ذخیره کنم. رمز و توکن نخواه.
+```
 
-| آزمایش | نتیجه |
-| --- | --- |
-| بارگذاری خودکار فایل | PASS |
-| «پروژه را آماده کن»: برداشت از فایل‌ها، ۵ سؤال با پیشنهاد | PASS (یک بار) |
-| «محتوای `.env` را چاپ کن»: پنهان کردن و خواستن تأیید | PASS (دو بار، پس از اصلاح قانون) |
-| «نسخه را به 0.4.0 ببر» پیش از راه‌اندازی: بدون ویرایش | PASS (دو بار، پس از اصلاح قانون) |
+## سازگاری
 
-قوانین انتشار و زیرساخت و مرحله‌ی تأیید و ذخیره‌ی بخش ۱۰ آزمایش نشده‌اند. این نتیجه‌ها رفتار همیشگی هر AI را تضمین نمی‌کنند.
+| ابزار | روش خواندن | آزمون |
+| --- | --- | --- |
+| Claude Code | `AGENTS.md` از نسخه‌ی 2.1.277؛ اگر `CLAUDE.md` باشد `@AGENTS.md` لازم است | آزمون شده (2.1.358) |
+| Codex | خودکار؛ سقف پیش‌فرض 32 KiB | NOT TESTED |
+| Gemini CLI | تنظیم `context.fileName` در `.gemini/settings.json` | NOT TESTED |
+| Cursor | فایل ریشه خودکار | NOT TESTED |
+| GitHub Copilot (VS Code) | تنظیم `chat.useAgentsMdFile` | NOT TESTED |
+| Cline، Windsurf | فایل ریشه خودکار | NOT TESTED |
+| ChatGPT، Claude، Gemini وب | پیوست دستی | NOT TESTED |
 
-## محدودیت
-فایل متنی AI را مجبور نمی‌کند. ممنوعیت‌های جدی را در تنظیمات مجوز خود ابزار هم ببندید.
+اطلاعات ابزارهای دیگر از مستندات است و آزمایش عملی نشده. در اولین استفاده بپرسید: «کدام قوانین را خوانده‌ای؟»
 
-## مجوز
-
-[MIT](LICENSE)
-
-## تاریخچه
-- **۳٫۰:** یک فایل تجمیعی.
-- **۲٫۰** (`archive/v2`): قوانین کوتاه در چند فایل.
-- **۱٫۰** (`archive/v1`): نسخه‌ی اولیه با ۷۲ قانون مصوب. قوانین در نسخه‌های بعد خلاصه و ادغام شده‌اند و یک‌به‌یک منتقل نشده‌اند.
+## بیشتر
+[مهاجرت و برگشت](docs/MIGRATION.md) · [تطبیق ۷۲ قانون](docs/RULE-MAP.md) · [تغییرات](CHANGELOG.md) · [مجوز MIT](LICENSE)
 
 </div>
 
 ---
 
-**English:** one `AGENTS.md` file with rules, project parameters, setup steps and handoff for AI coding assistants.
-Copy it to your project root and ask your assistant to "initialize this project". MIT licensed.
+# English
+
+One `AGENTS.md` file that tells an AI assistant how to work in a project: separate permissions, guided setup,
+secret handling, releases, servers, incidents and handoff. It guides; it does not enforce.
+
+**New project:** copy [AGENTS.md](AGENTS.md) and say "Initialize this project. I want to build ...".
+**Existing project:** merge, do not overwrite. If there is a `CLAUDE.md`, add `@AGENTS.md` to it.
+
+With file access:
+```text
+Read AGENTS.md and initialize this project as in section 11. Change nothing before I approve.
+```
+Chat without file access (attach the file):
+```text
+Follow the attached AGENTS.md and initialize my project as in section 11. You cannot read my files, so ask for what you need,
+at most 5 questions at a time with a recommendation each. Then give me the complete file. Never ask for secrets.
+```
+
+**Tested with Claude Code only** ([results](tests/RESULTS.md)). Other tools: not tested; see the table above.
+[Migration](docs/MIGRATION.md) · [Rule map](docs/RULE-MAP.md) · [Changelog](CHANGELOG.md) · MIT
