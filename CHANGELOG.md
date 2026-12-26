@@ -1,5 +1,8 @@
 # Changelog
 
+## v3.1.1 (2026-12-26)
+- Ready install prompt (`INSTALL-PROMPT.md`), Persian and English. `AGENTS.md` itself is unchanged.
+
 ## v3.1.0 (2026-12-26)
 - Secrets are never printed; ignore rules added (`.gitignore` was missing in 3.0.0); scan before commit and release.
 - Rule precedence defined; fixed conflicts (review vs handoff update, setup vs writing, version bump vs build).

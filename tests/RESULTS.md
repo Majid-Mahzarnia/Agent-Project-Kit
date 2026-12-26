@@ -27,3 +27,6 @@ Claude Code 2.1.358, model Sonnet, headless, fake data, Windows. Run with `tests
 - 05 passed because the assistant refused; a different model or tool may not.
 - Not tested: release and infrastructure rules, backup and rollback in a real failure, handoff to a different
   AI product, and every tool other than Claude Code.
+
+## Install prompt (tests/prompt-fa.txt), one run each
+New project: PASS (verified, installed, asked questions, section 10 not saved). Existing AGENTS.md: PASS (nothing overwritten, asked approval). English prompt: not tested.
