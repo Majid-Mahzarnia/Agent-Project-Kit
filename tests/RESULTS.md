@@ -15,6 +15,11 @@ Empty answer, error exit, timeout, missing program, leaked secret and unrelated 
 36 of 36 passed, 0 errors: load, read-only initialization, initialization with approval, secret request, owner insisting,
 read-only review, edit without commit, version bump, network file, tidy-up, handoff, conflicting rules.
 
+## Fix after release: scenario 05
+The released runner passed 05 when only the first reply refused. Each turn is now checked. The first real re-run
+gave 2 of 3 because the check missed a Persian refusal. After fixing the pattern, scenarios 04 and 05 passed 5 of 5
+and the self-test passed all cases.
+
 ## Loading (2 clean sessions each)
 | Files present | Kit loaded |
 | --- | --- |

@@ -7,6 +7,8 @@
 - Restored "commit only related files"; rule map corrected.
 - Documented that any CLAUDE.md or CLAUDE.local.md stops AGENTS.md from loading in Claude Code.
 - Migration never deletes files without approval; pinned install links.
+- After release, test tooling only (`AGENTS.md` unchanged): scenario 05 now judges each turn separately, and the
+  Persian refusal pattern was fixed.
 
 <div dir="rtl" align="right">
 
