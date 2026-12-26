@@ -1,0 +1,2 @@
+# Installation
+Copy the contents into the project root, merging existing files rather than overwriting them. Agent.md is canonical; CLAUDE.md imports it, AGENTS.md directs compatible agents to read it. Ask the agent to initialize the project contract read-only, then answer only unresolved decisions. The 72 approved supplemental policies are retained verbatim in Persian; the earlier 320-question source was unavailable and is not claimed to be included. No scripts run automatically. Tool-specific discovery and behavior must be checked in the actual IDE.
