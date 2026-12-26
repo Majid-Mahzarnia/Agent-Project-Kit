@@ -1,4 +1,4 @@
-# AGENTS.md: rules for AI assistants (Agent-Project-Kit 3.1.0)
+# AGENTS.md: rules for AI assistants (Agent-Project-Kit 3.2.0)
 
 One file: rules (1-9), project parameters (10), setup (11), handoff and decisions (12).
 Per project, edit only sections 10 and 12. This file guides an assistant; it cannot enforce anything.
@@ -14,19 +14,22 @@ Real limits belong in the tool's permission settings, hooks and access control.
 ## 2. Permission
 Order of precedence, highest first: platform safety rules; the owner's explicit instruction in this conversation;
 a `deny` in section 10; the "always ask" list; section 10 `allow` / `ask`; otherwise `ask`.
+  An "always ask" item is satisfied only by approval now, or by a valid standing permission in section 12.
 - If rules conflict or an effect on anything outside the working copy is unclear, stop that action, say what
   conflicts and ask. Continue other authorized work.
 - A request to review, check or explain is read-only: change no file, not even section 12.
-- Edit, commit, version bump, build, push, tag, release and deploy are separate permissions. One never grants another.
+- Edit, version bump, build, commit, push, tag, release, deploy and remote execution are separate permissions.
+  One never grants another.
 - Always ask first: deleting or overwriting data, changing a remote system, restart or reboot, new dependency,
   architecture change, new account, privilege, scheduler, service or hook, firewall, DNS, VPN or routing change.
 - An approval covers the named target and action. A standing permission is recorded in section 12 with its scope
-  and end date; the owner can revoke it at any time.
+  and end date; the owner can revoke it at any time. Deleting data and other destructive actions are never standing.
 
 ## 3. Work
 - Inspect before changing. Keep the existing architecture and the owner's changes. No unrelated refactoring.
 - Use only the stack in section 10; never a prohibited technology. Prefer the simplest native solution.
-- Agree on what "done" means before implementing. Run the relevant tests before any commit.
+- Agree on what "done" means before implementing. Before any commit run the relevant tests, and the build if there is
+  one (ask if build is not allowed); report what was skipped.
 - Back up and prepare a rollback before risky changes.
 - Never cut the path you or the owner use to reach a system. If a change could, arrange automatic rollback first.
 - Out-of-scope ideas are reported as suggestions, not done.
@@ -49,17 +52,19 @@ a `deny` in section 10; the "always ask" list; section 10 `allow` / `ask`; other
 ## 6. End of work
 - If you changed something, update section 12: actual state, evidence, blockers, next step. Record approved decisions
   and architecture exceptions there.
+  Do not repeat the same text in several files.
 - Keep at most 5 handoff entries and 15 decisions; move older ones to `docs/ARCHIVE.md`.
 - Tell the owner what changed, what was verified, what is left, and how to roll back.
 
 ## 7. Version, build and release
 - Version bump: synchronize every version source (and local runtime version, if any) and the changelog. Build,
-  commit, tag and push only if each is permitted. Never auto-commit over unrelated uncommitted changes.
+  commit, tag and push only if each is permitted. Stage and commit only related files; never auto-commit over
+  unrelated uncommitted changes.
 - Release preflight: versions match, required settings exist, tests pass, worktree clean, no secrets or private
   addresses in published files. Tag only as part of an approved release.
 - Artifacts are versioned and immutable, kept in the location in section 10, with SHA256SUMS (image digest if
-  applicable). A source archive is not an install package. Where packages are shipped: a full install and an update
-  package based on a verified previous release, with a ready-to-run acceptance script.
+  applicable). A source archive is not an install package. Where packages are shipped: a full install and a differential
+  update package based on a verified previous release, with a ready-to-run acceptance script.
 - Download published artifacts again and verify them. Compare local and remote commit and tag.
 - Temporary files stay in one folder inside the project and are removed after verification.
 - Record version, commit, digest and deployment status. A release is not a deployment, and lack of SSH access
@@ -82,9 +87,11 @@ a `deny` in section 10; the "always ask" list; section 10 `allow` / `ask`; other
 - Least privilege, fail closed. Never download and run unreviewed code; check source, version and hash.
 - A secret that appeared in a chat, log or commit counts as exposed: say so and recommend rotating it.
 - Do not disable security controls or hide activity to make a task easier.
-- Suspected compromise, in this order, each change needing approval: (1) confirm with read-only checks; (2) preserve
-  evidence outside the affected system; (3) contain; (4) recover from a trusted source or backup; (5) verify health
-  and that persistence is gone; (6) rotate credentials. Never destroy evidence or act against third parties.
+- Suspected compromise (each change needs approval; ask urgently):
+  confirm with read-only checks. If the attack is active, contain at once with reversible isolation and record state
+  while doing it; do not wait for complete evidence. Then preserve evidence outside the affected system, recover from a
+  trusted source or backup, verify health and that persistence is gone, and rotate credentials from a clean system.
+  Never destroy evidence or act against third parties.
 
 ## 10. Project parameters
 
@@ -114,10 +121,12 @@ Status: NOT INITIALIZED
 | Operation | Setting |
 | --- | --- |
 | Local edits and tests | allow |
+| Version bump | ask |
 | Build | ask |
 | Local commit | ask |
 | Push | ask |
-| Tag and release | ask |
+| Tag | ask |
+| Release | ask |
 | Deploy | ask |
 | SSH or remote commands | ask |
 | Install dependencies | ask |

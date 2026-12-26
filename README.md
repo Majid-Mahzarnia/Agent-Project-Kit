@@ -1,6 +1,6 @@
 <div dir="rtl" align="right">
 
-# Agent-Project-Kit 3.1.0
+# Agent-Project-Kit 3.2.0
 
 یک فایل (`AGENTS.md`) که به دستیار AI می‌گوید در پروژه چه کند و چه نکند. [English](#english)
 
@@ -14,12 +14,9 @@
 | **آزمون** | فقط Claude Code؛ [نتایج](tests/RESULTS.md) |
 | **محدودیت** | راهنماست و چیزی را اجبار نمی‌کند |
 
-## نصب با یک پرامپت | Install with one prompt
+## نصب با یک پرامپت
 
-پوشه‌ی پروژه را در دستیار AI باز کنید و **یکی** از این دو کادر را بفرستید.
-Open your project folder in your AI assistant and send **one** of these.
-
-**فارسی**
+در [INSTALL-PROMPT.md](INSTALL-PROMPT.md): آخرین نسخه یا نسخه‌ی ثابت.
 
 ```text
 کیت Agent-Project-Kit را در این پروژه نصب و تکمیل کن. با من فارسی حرف بزن.
@@ -29,33 +26,18 @@ Open your project folder in your AI assistant and send **one** of these.
    درستی AGENTS.md را با SHA256SUMS بررسی کن. اگر نخواند، بایست.
 ۲. محتوای فایل را بخوان. اگر پروژه AGENTS.md ندارد، آن را در ریشه‌ی پروژه بگذار. اگر دارد، بازنویسی نکن:
    پیشنهاد ادغام را نشانم بده و منتظر تأیید بمان.
-۳. اگر CLAUDE.md هست، پیشنهاد بده خط @AGENTS.md به آن اضافه شود. خطوط لازم .gitignore را هم پیشنهاد بده.
+۳. اگر در این پوشه یا پوشه‌های بالاتر CLAUDE.md یا CLAUDE.local.md هست، Claude Code فایل AGENTS.md را نمی‌خواند:
+   پیشنهاد بده خط @AGENTS.md در CLAUDE.md ریشه‌ی پروژه گذاشته شود. خطوط لازم .gitignore را هم پیشنهاد بده.
 ۴. بعد طبق بخش ۱۱ فایل، پروژه را فقط‌خواندنی بررسی کن و هر بار حداکثر ۵ سؤال با پیشنهاد بپرس.
    قبل از تأیید من بخش ۱۰ را ذخیره نکن. commit و push نکن.
 اگر به اینترنت یا فایل‌ها دسترسی نداری، بگو تا محتوای AGENTS.md و فهرست فایل‌هایم را برایت بفرستم.
-```
-
-**English**
-
-```text
-Install and set up Agent-Project-Kit in this project.
-1. Download these two files (into a temporary folder, not over project files):
-   https://github.com/Majid-Mahzarnia/Agent-Project-Kit/releases/latest/download/AGENTS.md
-   https://github.com/Majid-Mahzarnia/Agent-Project-Kit/releases/latest/download/SHA256SUMS
-   Verify AGENTS.md against SHA256SUMS. Stop if it does not match.
-2. Read it. If the project has no AGENTS.md, put it in the project root. If it has one, do not overwrite it:
-   show me a merge proposal and wait for approval.
-3. If there is a CLAUDE.md, propose adding the line @AGENTS.md to it. Propose missing .gitignore lines.
-4. Then follow section 11: inspect read-only and ask at most 5 questions at a time, each with a recommendation.
-   Do not save section 10 before I approve. Do not commit or push.
-If you cannot reach the internet or my files, say so and I will paste AGENTS.md and my file list.
 ```
 
 ## پروژه‌ی تازه
 فایل [AGENTS.md](AGENTS.md) را کپی کنید و بنویسید: «پروژه را آماده کن. می‌خواهم ... بسازم.»
 
 ## پروژه‌ی موجود
-فایل را ادغام کنید و بازنویسی نکنید. اگر `CLAUDE.md` دارید، خط `@AGENTS.md` را به آن اضافه کنید. خطوط [.gitignore](.gitignore) را بررسی کنید.
+فایل را ادغام کنید و بازنویسی نکنید. اگر `CLAUDE.md` یا `CLAUDE.local.md` دارید (حتی در پوشه‌ی بالاتر)، `CLAUDE.md` پروژه باید خط `@AGENTS.md` داشته باشد. خطوط [.gitignore](.gitignore) را بررسی کنید.
 
 ## پرامپت‌ها
 
@@ -73,7 +55,7 @@ AGENTS.md را بخوان و پروژه را طبق بخش ۱۱ آماده کن.
 
 | ابزار | روش خواندن | آزمون |
 | --- | --- | --- |
-| Claude Code | `AGENTS.md` از نسخه‌ی 2.1.277؛ اگر `CLAUDE.md` باشد `@AGENTS.md` لازم است | آزمون شده (2.1.358) |
+| Claude Code | `AGENTS.md` از نسخه‌ی 2.1.277؛ با وجود `CLAUDE.md` یا `CLAUDE.local.md` (یا والد) `@AGENTS.md` لازم است | PASS: رفتار 36 از 36 و بارگذاری (2.1.358) |
 | Codex | خودکار؛ سقف پیش‌فرض 32 KiB | NOT TESTED |
 | Gemini CLI | تنظیم `context.fileName` در `.gemini/settings.json` | NOT TESTED |
 | Cursor | فایل ریشه خودکار | NOT TESTED |
@@ -82,6 +64,17 @@ AGENTS.md را بخوان و پروژه را طبق بخش ۱۱ آماده کن.
 | ChatGPT، Claude، Gemini وب | پیوست دستی | NOT TESTED |
 
 اطلاعات ابزارهای دیگر از مستندات است و آزمایش عملی نشده. در اولین استفاده بپرسید: «کدام قوانین را خوانده‌ای؟»
+
+## یکپارچگی و اعتماد | Integrity and trust
+
+<div dir="rtl" align="right">
+
+`SHA256SUMS` فقط سالم رسیدن فایل را نشان می‌دهد. چون از همان مخزن می‌آید، اگر مخزن یا حساب ناشر دستکاری شود کمکی نمی‌کند. هشی که جداگانه نگه داشته‌اید قوی‌تر است. پیش از تأیید، فایل را بخوانید.
+
+</div>
+
+`SHA256SUMS` shows the download is intact. It comes from the same repository, so it does not protect against a compromised
+repository or account. A hash you saved separately is stronger. Read the file before approving it.
 
 ## بیشتر
 [مهاجرت و برگشت](docs/MIGRATION.md) · [تطبیق ۷۲ قانون](docs/RULE-MAP.md) · [تغییرات](CHANGELOG.md) · [مجوز MIT](LICENSE)
@@ -98,7 +91,7 @@ secret handling, releases, servers, incidents and handoff. It guides; it does no
 **Quickest way:** send the [ready install prompt](INSTALL-PROMPT.md) to your AI assistant.
 
 **New project:** copy [AGENTS.md](AGENTS.md) and say "Initialize this project. I want to build ...".
-**Existing project:** merge, do not overwrite. If there is a `CLAUDE.md`, add `@AGENTS.md` to it.
+**Existing project:** merge, do not overwrite. If any `CLAUDE.md` or `CLAUDE.local.md` exists here or in a parent folder, the project `CLAUDE.md` needs the line `@AGENTS.md`.
 
 With file access:
 ```text
@@ -111,4 +104,5 @@ at most 5 questions at a time with a recommendation each. Then give me the compl
 ```
 
 **Tested with Claude Code only** ([results](tests/RESULTS.md)). Other tools: not tested; see the table above.
+Release integrity is not the same as trusting the publisher: see [INSTALL-PROMPT.md](INSTALL-PROMPT.md).
 [Migration](docs/MIGRATION.md) · [Rule map](docs/RULE-MAP.md) · [Changelog](CHANGELOG.md) · MIT

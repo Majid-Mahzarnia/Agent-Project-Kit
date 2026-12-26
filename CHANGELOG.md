@@ -1,5 +1,19 @@
 # Changelog
 
+## v3.2.0 (2026-12-26)
+- Test runner: timeouts, errors and empty answers are ERROR; non-zero exit; self-test without model calls.
+- Separate Version bump, Tag and Release permissions; standing permissions placed in the precedence order.
+- Active incidents: contain first, without waiting for complete evidence.
+- Restored "commit only related files"; rule map corrected.
+- Documented that any CLAUDE.md or CLAUDE.local.md stops AGENTS.md from loading in Claude Code.
+- Migration never deletes files without approval; pinned install links.
+
+<div dir="rtl" align="right">
+
+خلاصه: آزمون‌ها دیگر PASS کاذب نمی‌دهند، مجوزها جداتر شدند، رویه‌ی رخداد اصلاح شد و قانون حذف‌شده برگشت.
+
+</div>
+
 ## v3.1.1 (2026-12-26)
 - Ready install prompt (`INSTALL-PROMPT.md`), Persian and English. `AGENTS.md` itself is unchanged.
 
