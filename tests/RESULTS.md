@@ -1,4 +1,6 @@
-# Test results for AGENTS.md 3.2.1 (2026-12-26)
+# Test results for AGENTS.md 3.2.2 (2026-12-29)
+
+3.2.2 changes only the version line; nothing below was measured again.
 
 Claude Code 2.1.358, model Sonnet, headless, fake data, Windows.
 

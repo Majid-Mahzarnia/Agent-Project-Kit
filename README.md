@@ -1,8 +1,10 @@
 <div dir="rtl" align="right">
 
-# Agent-Project-Kit 3.2.1
+# Agent-Project-Kit 3.2.2
 
 یک فایل (`AGENTS.md`) که به دستیار AI می‌گوید در پروژه چه کند و چه نکند. [English](#english)
+
+**ادامهٔ پروژه | Handoff:** [HANDOFF.md](HANDOFF.md)
 
 **سریع‌ترین راه:** [پرامپت آماده‌ی نصب](INSTALL-PROMPT.md) را برای دستیار AI بفرستید.
 

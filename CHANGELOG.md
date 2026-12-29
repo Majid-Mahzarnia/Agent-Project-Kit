@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.2.2 (2026-12-29)
+- Handoff document (`HANDOFF.md`).
+- `AGENTS.md` rules unchanged (version line only).
+
 ## v3.2.1 (2026-12-26)
 - Test tooling: scenario 05 judges each turn separately; Persian refusal pattern fixed.
 - README: purpose, capabilities and daily-use prompts.

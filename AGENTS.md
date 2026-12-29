@@ -1,4 +1,4 @@
-# AGENTS.md: rules for AI assistants (Agent-Project-Kit 3.2.1)
+# AGENTS.md: rules for AI assistants (Agent-Project-Kit 3.2.2)
 
 One file: rules (1-9), project parameters (10), setup (11), handoff and decisions (12).
 Per project, edit only sections 10 and 12. This file guides an assistant; it cannot enforce anything.
